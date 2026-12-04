@@ -1,0 +1,21 @@
+#pragma once
+
+#include <string>
+
+/// Costume for a character.
+class Costume {
+private:
+    std::string characterName;
+    std::string size;
+    bool isDamaged;
+
+public:
+    Costume(const std::string& character, const std::string& costumeSize);
+    void markAsDamaged();
+    void repair();
+    bool getIsDamage() const;
+    const std::string& getCharacterName() const;
+
+    bool fits(const std::string& requiredSize) const;
+    bool canDressCharacter(const std::string& character, const std::string& requiredSize) const;
+};
