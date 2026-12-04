@@ -12,7 +12,7 @@ void Cast::assign(const Role& role, const Actor& actor) {
     if (existing != assignments.end()) throw RoleAlreadyAssignedException(role.getName(), existing->second.displayName());
     if (!actor.isAvailable(castingDate)) throw ActorUnavailableException(actor.displayName(), castingDate.toString());
     if (!role.accepts(actor.getEmployee(), castingDate)) throw TheaterException("Actor is too young for the role.", role.getName());
-assignments.emplace(role.getName(), actor);
+    assignments.emplace(role.getName(), actor);
 }
 
 bool Cast::unassign(const std::string& roleName) {
@@ -29,4 +29,12 @@ bool Cast::isReadyOn(const Date& date) const {
     return !assignments.empty() && std::all_of(assignments.begin(), assignments.end(), [&](const auto& entry) {
         return entry.second.isAvailable(date);
     });
+}
+
+const std::map<std::string, Actor>& Cast::getAssignments() const { return assignments; }
+
+void Cast::updateActor(const Actor& actor) {
+    for (auto& entry : assignments) {
+        if (entry.second.getId() == actor.getId()) entry.second = actor;
+    }
 }

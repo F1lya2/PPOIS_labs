@@ -2,7 +2,9 @@
 
 #include <string>
 
-/// Classification of a stage production.
+/** @brief Classification of a stage production.
+ * @ingroup core
+ */
 class Genre {
 private:
     std::string title;

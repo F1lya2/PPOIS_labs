@@ -2,7 +2,9 @@
 
 #include "exceptions/TheaterException.h"
 
-/// The requested ticket does not exist.
+/** @brief The requested ticket does not exist.
+ * @ingroup exceptions
+ */
 class TicketNotFoundException : public TheaterException {
 private:
     int ticketId;

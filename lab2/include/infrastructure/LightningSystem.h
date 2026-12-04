@@ -2,7 +2,9 @@
 
 #include <string>
 
-/// Stage lighting system.
+/** @brief Stage lighting system.
+ * @ingroup infrastructure
+ */
 class LightningSystem {
 private:
     int intensity;

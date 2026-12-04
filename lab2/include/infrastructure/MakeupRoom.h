@@ -1,6 +1,8 @@
 #pragma once
 
-/// Dressing room with a capacity limit.
+/** @brief Dressing room with a capacity limit.
+ * @ingroup infrastructure
+ */
 class MakeupRoom {
 private:
     int roomNumber;

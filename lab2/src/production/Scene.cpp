@@ -29,3 +29,5 @@ bool Scene::hasPropsAt(const PropInventory& inventory, const std::string& locati
         return inventory.isAt(name, location);
     });
 }
+
+const std::vector<std::string>& Scene::getRequiredPropNames() const { return requiredPropNames; }

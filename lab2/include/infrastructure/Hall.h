@@ -4,7 +4,9 @@
 #include <vector>
 #include "infrastructure/Seat.h"
 
-/// Auditorium and its seating plan.
+/** @brief Auditorium and its seating plan.
+ * @ingroup infrastructure
+ */
 class Hall {
 private:
     std::string name;
@@ -18,9 +20,11 @@ public:
     const std::string& getName() const;
     int getCapacity() const;
     const std::vector<Seat>& getSeats() const;
-    /// Add a seat if its coordinates are unique and the hall has space.
+    /** @brief Add a seat if its coordinates are unique and the hall has space.
+     */
     void addSeat(const Seat& seat);
-    /// Find the first unbooked seat in the requested row.
+    /** @brief Find the first unbooked seat in the requested row.
+     */
     Seat* findAvailableSeat(int row);
 
     const Seat* findSeat(int row, int number) const;

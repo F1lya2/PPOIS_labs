@@ -2,7 +2,9 @@
 
 #include "exceptions/TheaterException.h"
 
-/// Seat allocation would exceed hall capacity.
+/** @brief Seat allocation would exceed hall capacity.
+ * @ingroup exceptions
+ */
 class HallOvercrowdedException : public TheaterException {
 private:
     int capacity;

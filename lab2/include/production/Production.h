@@ -6,7 +6,9 @@
 #include "production/Script.h"
 #include "production/Cast.h"
 
-/// Staging of a script and its audience requirements.
+/** @brief Staging of a script and its audience requirements.
+ * @ingroup production
+ */
 class Production {
 private:
     std::string title;
@@ -25,4 +27,6 @@ public:
     bool isReadyOn(const Date& date) const;
     void admit(const Spectator& spectator, const Date& date) const;
     bool matches(const std::string& query) const;
+    Cast& getCast();
+    const Script& getScript() const;
 };

@@ -33,3 +33,5 @@ bool Actor::restoreAvailability(const Date& date) {
 bool Actor::canWear(const Costume& costume, const std::string& character) const {
     return costume.canDressCharacter(character, costumeSize);
 }
+
+const std::string& Actor::getCostumeSize() const { return costumeSize; }

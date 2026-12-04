@@ -2,7 +2,9 @@
 
 #include "exceptions/TheaterException.h"
 
-/// The performance state does not allow an operation.
+/** @brief The performance state does not allow an operation.
+ * @ingroup exceptions
+ */
 class InvalidPerformanceStateException : public TheaterException {
 private:
     std::string operation;

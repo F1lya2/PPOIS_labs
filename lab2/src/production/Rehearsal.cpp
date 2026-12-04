@@ -31,3 +31,5 @@ void Rehearsal::finish() {
 int Rehearsal::creditedMinutes() const {
     return finished ? slot.getDuration() : 0;
 }
+
+const std::vector<Actor>& Rehearsal::getParticipants() const { return participants; }

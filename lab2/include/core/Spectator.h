@@ -2,7 +2,9 @@
 
 #include "core/Person.h"
 
-/// Audience member enrolled in the loyalty program.
+/** @brief Audience member enrolled in the loyalty program.
+ * @ingroup core
+ */
 class Spectator : public Person {
 private:
     int loyaltyPoints;
@@ -14,7 +16,8 @@ public:
     Spectator(const Name& visitorName, const Date& birthday, const ContactInfo& contactDetails);
     int getLoyaltyPoints() const;
     bool getIsRegular() const;
-    /// Award points and update the regular-visitor status.
+    /** @brief Award points and update the regular-visitor status.
+     */
     void addLoyaltyPoints(int points);
 
     void redeemLoyaltyPoints(int points);

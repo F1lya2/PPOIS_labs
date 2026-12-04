@@ -9,7 +9,9 @@
 #include "core/Address.h"
 #include "core/Employee.h"
 
-/// Theater venue, employees and equipment.
+/** @brief Theater venue, employees and equipment.
+ * @ingroup infrastructure
+ */
 class Theater {
 private:
     std::string name;
@@ -24,27 +26,45 @@ private:
 
 public:
     Theater(const std::string& theaterName, const Address& venueAddress, const Stage& mainStage);
-    /// Register an auditorium at the venue.
+    /** @brief Register an auditorium at the venue.
+     */
     void addHall(const Hall& hall);
-    /// Hire a staff member with valid contact details.
+    /** @brief Hire a staff member with valid contact details.
+     */
     void hireEmployee(const Employee& emp);
-    /// Remove all staff members in the given position.
+    /** @brief Remove all staff members in the given position.
+     */
     void fireEmployeesByPosition(const std::string& position);
-    /// Start the stage equipment and open the curtain.
+    /** @brief Start the stage equipment and open the curtain.
+     */
     void prepareForShow();
-    /// Close the curtain and turn off the stage equipment.
+    /** @brief Close the curtain and turn off the stage equipment.
+     */
     void shutdownAfterShow();
-    /// Check whether any hall has enough available seats.
+    /** @brief Check whether any hall has enough available seats.
+     */
     bool hasHallWithCapacity(int requiredCapacity) const;
-    /// Sum the rated capacities of all halls.
+    /** @brief Sum the rated capacities of all halls.
+     */
     int getTotalCapacity() const;
-    /// Record an operating expense for the day.
+    /** @brief Record an operating expense for the day.
+     */
     void addExpense(double amount);
-    /// Read the recorded operating expenses.
+    /** @brief Read the recorded operating expenses.
+     */
     double getDailyExpenses() const;
-    /// Stop sound, turn on lighting and block further show preparations.
+    /** @brief Stop sound, turn on lighting and block further show preparations.
+     */
     void triggerEmergencyEvacuation();
+    /** @brief Return the venue to its normal mode and switch off stage equipment.
+     */
     void resetAfterEvacuation();
     const Hall& findHall(const std::string& hallName) const;
     Money payrollForMonths(int months, const std::string& currency) const;
+    const std::string& getName() const;
+    const Address& getAddress() const;
+    const std::vector<Employee>& getStaff() const;
+    const LightningSystem& getLighting() const;
+    const SoundSystem& getSound() const;
+    bool isEvacuating() const;
 };

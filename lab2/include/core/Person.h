@@ -4,7 +4,9 @@
 #include "core/Date.h"
 #include "core/ContactInfo.h"
 
-/// Person associated with the theater.
+/** @brief Person associated with the theater.
+ * @ingroup core
+ */
 class Person {
 
 protected:
@@ -19,7 +21,8 @@ public:
     const Name& getName() const;
     const Date& getBirthDate() const;
     const ContactInfo& getContact() const;
-    /// Estimate age using the calendar year. Use ageOn for a particular date.
+    /** @brief Estimate age using the calendar year. Use ageOn for a particular date.
+     */
     int getAge(int currentYear) const;
 
     int ageOn(const Date& date) const;

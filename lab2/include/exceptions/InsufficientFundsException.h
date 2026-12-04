@@ -2,7 +2,9 @@
 
 #include "exceptions/TheaterException.h"
 
-/// The customer has insufficient funds.
+/** @brief The customer has insufficient funds.
+ * @ingroup exceptions
+ */
 class InsufficientFundsException : public TheaterException {
 private:
     double requiredFunds;

@@ -92,3 +92,10 @@ Money Theater::payrollForMonths(int months, const std::string& currency) const {
     for (const auto& employee : staff) total = total + employee.earningsForMonths(months);
     return total;
 }
+
+const std::string& Theater::getName() const { return name; }
+const Address& Theater::getAddress() const { return address; }
+const std::vector<Employee>& Theater::getStaff() const { return staff; }
+const LightningSystem& Theater::getLighting() const { return lighting; }
+const SoundSystem& Theater::getSound() const { return sound; }
+bool Theater::isEvacuating() const { return evacuating; }

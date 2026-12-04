@@ -3,7 +3,9 @@
 #include "production/Actor.h"
 #include "production/Role.h"
 
-/// Prepared substitute for a specific role.
+/** @brief Prepared substitute for a specific role.
+ * @ingroup production
+ */
 class Understudy {
 private:
     Actor understudy;

@@ -2,7 +2,9 @@
 
 #include "exceptions/TheaterException.h"
 
-/// The promotional code or discount is invalid.
+/** @brief The promotional code or discount is invalid.
+ * @ingroup exceptions
+ */
 class InvalidDiscountException : public TheaterException {
 private:
     std::string promoCode;

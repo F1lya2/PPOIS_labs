@@ -2,7 +2,9 @@
 
 #include "exceptions/TheaterException.h"
 
-/// A different actor already holds this role.
+/** @brief A different actor already holds this role.
+ * @ingroup exceptions
+ */
 class RoleAlreadyAssignedException : public TheaterException {
 private:
     std::string roleName;

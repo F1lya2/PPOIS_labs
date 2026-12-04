@@ -32,3 +32,12 @@ void RehearsalPlan::completeOn(const TimeSlot& slot, Director& director) {
     }
     throw TheaterException("No rehearsal at this time.", production);
 }
+
+const std::vector<Rehearsal>& RehearsalPlan::getRehearsals() const { return rehearsals; }
+
+Rehearsal& RehearsalPlan::at(int id) {
+    if (id <= 0 || static_cast<std::size_t>(id) > rehearsals.size()) {
+        throw TheaterException("Unknown rehearsal number.");
+    }
+    return rehearsals[static_cast<std::size_t>(id - 1)];
+}

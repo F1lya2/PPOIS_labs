@@ -33,3 +33,5 @@ bool SoundSystem::canSupport(int speakers) const {
 void SoundSystem::mute() {
     setVolume(0);
 }
+
+bool SoundSystem::getIsOn() const { return isOn; }

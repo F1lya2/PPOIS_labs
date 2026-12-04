@@ -2,7 +2,9 @@
 
 #include "exceptions/TheaterException.h"
 
-/// The seat is missing or unavailable.
+/** @brief The seat is missing or unavailable.
+ * @ingroup exceptions
+ */
 class SeatNotAvailableException : public TheaterException {
 private:
     int seatNumber;

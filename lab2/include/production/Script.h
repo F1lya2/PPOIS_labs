@@ -4,7 +4,9 @@
 #include "production/Scene.h"
 #include <vector>
 
-/// Ordered scenes, author and intermissions.
+/** @brief Ordered scenes, author and intermissions.
+ * @ingroup production
+ */
 class Script {
 private:
     Name author;
@@ -19,4 +21,6 @@ public:
     int runningTime() const;
     bool containsScene(const std::string& title) const;
     bool hasScenes() const;
+    const Scene& findScene(const std::string& title) const;
+    const std::vector<Scene>& getScenes() const;
 };

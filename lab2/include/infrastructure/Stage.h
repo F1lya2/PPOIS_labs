@@ -1,6 +1,8 @@
 #pragma once
 
-/// Stage dimensions and withCurtain controls.
+/** @brief Stage dimensions and curtain controls.
+ * @ingroup infrastructure
+ */
 class Stage {
 private:
     double width;

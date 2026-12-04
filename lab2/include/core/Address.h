@@ -2,7 +2,9 @@
 
 #include <string>
 
-/// Street address of a theater or employee.
+/** @brief Street address of a theater or employee.
+ * @ingroup core
+ */
 class Address {
 private:
     std::string city;

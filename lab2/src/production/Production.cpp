@@ -31,3 +31,6 @@ void Production::admit(const Spectator& spectator, const Date& date) const {
 bool Production::matches(const std::string& query) const {
     return !query.empty() && (title.find(query) != std::string::npos || genre.matchesQuery(query));
 }
+
+Cast& Production::getCast() { return cast; }
+const Script& Production::getScript() const { return script; }

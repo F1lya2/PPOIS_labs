@@ -2,7 +2,9 @@
 
 #include "exceptions/TheaterException.h"
 
-/// An actor is unavailable for a scheduled date.
+/** @brief An actor is unavailable for a scheduled date.
+ * @ingroup exceptions
+ */
 class ActorUnavailableException : public TheaterException {
 private:
     std::string actorName;

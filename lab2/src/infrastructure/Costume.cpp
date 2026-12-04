@@ -14,3 +14,5 @@ bool Costume::fits(const std::string& requiredSize) const {
 bool Costume::canDressCharacter(const std::string& character, const std::string& requiredSize) const {
     return characterName == character && fits(requiredSize);
 }
+
+const std::string& Costume::getSize() const { return size; }

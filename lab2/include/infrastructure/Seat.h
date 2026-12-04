@@ -2,7 +2,9 @@
 
 #include <string>
 
-/// Numbered auditorium seat.
+/** @brief Numbered auditorium seat.
+ * @ingroup infrastructure
+ */
 class Seat {
 private:
     int row;
@@ -16,9 +18,11 @@ public:
     int getNumber() const;
     const std::string& getCategory() const;
     bool getIsBooked() const;
-    /// Reserve the seat. Throws SeatNotAvailableException if already booked.
+    /** @brief Reserve the seat. Throws SeatNotAvailableException if already booked.
+     */
     void book();
-    /// Make the seat available again after a refund.
+    /** @brief Make the seat available again after a refund.
+     */
     void free();
 
     bool matchesPosition(int rowNumber, int seatNumber) const;

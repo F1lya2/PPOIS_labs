@@ -30,3 +30,12 @@ bool Script::containsScene(const std::string& title) const {
 }
 
 bool Script::hasScenes() const { return !scenes.empty(); }
+
+const Scene& Script::findScene(const std::string& title) const {
+    for (const auto& scene : scenes) {
+        if (scene.getTitle() == title) return scene;
+    }
+    throw TheaterException("Unknown scene: " + title);
+}
+
+const std::vector<Scene>& Script::getScenes() const { return scenes; }

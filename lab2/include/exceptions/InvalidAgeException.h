@@ -2,7 +2,9 @@
 
 #include "exceptions/TheaterException.h"
 
-/// The spectator is younger than the minimum age.
+/** @brief The spectator is younger than the minimum age.
+ * @ingroup exceptions
+ */
 class InvalidAgeException : public TheaterException {
 private:
     int requiredAge;

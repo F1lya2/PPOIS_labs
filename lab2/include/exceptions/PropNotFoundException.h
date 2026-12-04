@@ -2,7 +2,9 @@
 
 #include "exceptions/TheaterException.h"
 
-/// A requested prop is missing from inventory.
+/** @brief A requested prop is missing from inventory.
+ * @ingroup exceptions
+ */
 class PropNotFoundException : public TheaterException {
 private:
     std::string propName;

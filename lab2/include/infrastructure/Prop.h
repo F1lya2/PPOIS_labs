@@ -2,7 +2,9 @@
 
 #include <string>
 
-/// Stage property with a tracked location.
+/** @brief Stage property with a tracked location.
+ * @ingroup infrastructure
+ */
 class Prop {
 private:
     std::string name;

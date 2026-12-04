@@ -2,7 +2,9 @@
 
 #include "exceptions/TheaterException.h"
 
-/// Two scheduled events overlap.
+/** @brief Two scheduled events overlap.
+ * @ingroup exceptions
+ */
 class ScheduleConflictException : public TheaterException {
 private:
     std::string event1;

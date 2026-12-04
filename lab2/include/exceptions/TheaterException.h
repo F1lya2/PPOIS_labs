@@ -3,6 +3,9 @@
 #include <stdexcept>
 #include <string>
 
+/** @brief Base exception carrying a theater error message and optional context.
+ * @ingroup exceptions
+ */
 class TheaterException : public std::runtime_error {
 
 protected:

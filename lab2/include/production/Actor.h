@@ -4,7 +4,9 @@
 #include "infrastructure/Costume.h"
 #include <vector>
 
-/// Performer and availability calendar.
+/** @brief Performer and availability calendar.
+ * @ingroup production
+ */
 class Actor {
 private:
     std::string performerId;
@@ -17,8 +19,11 @@ public:
     const std::string& getId() const;
     const Employee& getEmployee() const;
     std::string displayName() const;
+    /** @brief Check the performer calendar for the given date.
+     */
     bool isAvailable(const Date& date) const;
     void markUnavailable(const Date& date);
     bool restoreAvailability(const Date& date);
     bool canWear(const Costume& costume, const std::string& character) const;
+    const std::string& getCostumeSize() const;
 };

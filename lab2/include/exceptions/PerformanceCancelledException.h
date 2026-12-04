@@ -2,7 +2,9 @@
 
 #include "exceptions/TheaterException.h"
 
-/// An operation cannot proceed on a cancelled performance.
+/** @brief An operation cannot proceed on a cancelled performance.
+ * @ingroup exceptions
+ */
 class PerformanceCancelledException : public TheaterException {
 private:
     std::string performanceName;

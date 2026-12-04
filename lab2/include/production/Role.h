@@ -2,7 +2,9 @@
 
 #include "core/Employee.h"
 
-/// Character requiring an actor in a production.
+/** @brief Character requiring an actor in a production.
+ * @ingroup production
+ */
 class Role {
 private:
     std::string name;

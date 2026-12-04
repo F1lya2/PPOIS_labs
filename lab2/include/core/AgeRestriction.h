@@ -2,7 +2,9 @@
 
 #include <string>
 
-/// Minimum audience age for a performance.
+/** @brief Minimum audience age for a performance.
+ * @ingroup core
+ */
 class AgeRestriction {
 private:
     int minAge;
@@ -11,8 +13,11 @@ private:
 public:
     AgeRestriction(int age, const std::string& restrictionReason = "");
     int getMinAge() const;
-    /// Check whether a spectator has reached the minimum age.
+    /** @brief Check whether a spectator has reached the minimum age.
+     */
     bool isAllowed(int age) const;
 
+    /** @brief Throw InvalidAgeException if the spectator is below the minimum age.
+     */
     void requireAge(int age) const;
 };

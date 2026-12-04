@@ -2,7 +2,9 @@
 
 #include <string>
 
-/// Costume for a character.
+/** @brief Costume for a character.
+ * @ingroup infrastructure
+ */
 class Costume {
 private:
     std::string characterName;
@@ -18,4 +20,5 @@ public:
 
     bool fits(const std::string& requiredSize) const;
     bool canDressCharacter(const std::string& character, const std::string& requiredSize) const;
+    const std::string& getSize() const;
 };

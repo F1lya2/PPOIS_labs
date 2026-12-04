@@ -1,6 +1,8 @@
 #pragma once
 
-/// Stage sound system.
+/** @brief Stage sound system.
+ * @ingroup infrastructure
+ */
 class SoundSystem {
 private:
     int volume;
@@ -19,4 +21,5 @@ public:
 
     bool canSupport(int speakers) const;
     void mute();
+    bool getIsOn() const;
 };

@@ -3,7 +3,9 @@
 #include "core/Person.h"
 #include "core/Money.h"
 
-/// Theater employee.
+/** @brief Theater employee.
+ * @ingroup core
+ */
 class Employee : public Person {
 
 protected:
@@ -17,7 +19,8 @@ public:
     const Money& getSalary() const;
     const Date& getHireDate() const;
     const std::string& getPosition() const;
-    /// Add a bonus percentage to the current salary in its own currency.
+    /** @brief Add a bonus percentage to the current salary in its own currency.
+     */
     void applyBonus(double percentage);
 
     Money earningsForMonths(int months) const;

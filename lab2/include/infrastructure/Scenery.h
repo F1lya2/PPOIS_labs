@@ -2,7 +2,9 @@
 
 #include <string>
 
-/// Scenery assigned to a stage scene.
+/** @brief Scenery assigned to a stage scene.
+ * @ingroup infrastructure
+ */
 class Scenery {
 private:
     std::string description;

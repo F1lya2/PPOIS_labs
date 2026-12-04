@@ -6,7 +6,9 @@
 
 class PropInventory;
 
-/// Named script segment and its technical requirements.
+/** @brief Named script segment and its technical requirements.
+ * @ingroup production
+ */
 class Scene {
 private:
     std::string title;
@@ -20,5 +22,8 @@ public:
     int getDuration() const;
     void requireProp(const Prop& prop);
     bool canBeHeardThrough(const SoundSystem& sound) const;
+    /** @brief Check the current inventory location of every prop required for the scene.
+     */
     bool hasPropsAt(const PropInventory& inventory, const std::string& location) const;
+    const std::vector<std::string>& getRequiredPropNames() const;
 };
