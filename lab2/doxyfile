@@ -1,0 +1,12 @@
+PROJECT_NAME          = "Lab 2 - Theater"
+OUTPUT_DIRECTORY      = build/docs
+INPUT                 = include src app docs/overview.md
+FILE_PATTERNS         = *.h *.cpp *.md
+RECURSIVE             = YES
+EXTRACT_ALL           = YES
+SOURCE_BROWSER        = YES
+USE_MDFILE_AS_MAINPAGE = docs/overview.md
+GENERATE_HTML         = YES
+GENERATE_LATEX        = NO
+HAVE_DOT              = NO
+QUIET                 = YES
