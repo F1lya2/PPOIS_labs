@@ -1,0 +1,13 @@
+/build/
+/build-*/
+/cmake-build-*/
+/.cache/
+/.vscode/
+/.idea/
+/docs/overview.md
+*.bak
+*.gcda
+*.gcno
+*.gcov
+*.gcov.json.gz
+

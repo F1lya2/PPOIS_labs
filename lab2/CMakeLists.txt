@@ -1,0 +1,52 @@
+cmake_minimum_required(VERSION 3.14)
+project(theater LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    add_compile_options(-Wall -Wextra -Wpedantic -Werror)
+elseif(MSVC)
+    add_compile_options(/utf-8)
+endif()
+
+option(ENABLE_COVERAGE "Collect line coverage with GNU gcov" OFF)
+if(ENABLE_COVERAGE)
+    if(NOT CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+        message(FATAL_ERROR "ENABLE_COVERAGE requires GCC.")
+    endif()
+    add_compile_options(-O0 -g --coverage)
+    add_link_options(--coverage)
+endif()
+
+file(GLOB_RECURSE MODEL_SOURCES CONFIGURE_DEPENDS "src/*.cpp")
+# Older archives used this filename for the same exception implementation.
+list(REMOVE_ITEM MODEL_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/exceptions/InvalidAgeExceptions.cpp")
+add_library(lab2_core STATIC ${MODEL_SOURCES})
+target_include_directories(lab2_core PUBLIC include)
+
+add_library(theater_cli STATIC app/TheaterCli.cpp)
+target_link_libraries(theater_cli PUBLIC lab2_core)
+target_include_directories(theater_cli PUBLIC app)
+
+add_executable(theater app/main.cpp)
+target_link_libraries(theater PRIVATE theater_cli)
+
+include(CTest)
+if(BUILD_TESTING)
+    file(GLOB TEST_SOURCES CONFIGURE_DEPENDS "tests/*.cpp")
+    add_executable(theater_tests ${TEST_SOURCES})
+    target_link_libraries(theater_tests PRIVATE theater_cli)
+    # The test runner and CTest use the same list of named cases.
+    set(TEST_MANIFEST "${CMAKE_CURRENT_SOURCE_DIR}/tests/TestCases.inc")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${TEST_MANIFEST}")
+    file(STRINGS "${TEST_MANIFEST}" TEST_ENTRIES REGEX "^THEATER_TEST")
+    foreach(TEST_ENTRY IN LISTS TEST_ENTRIES)
+        if(NOT TEST_ENTRY MATCHES "^THEATER_TEST\\(([A-Za-z_][A-Za-z0-9_]*)\\)$")
+            message(FATAL_ERROR "Invalid test entry: ${TEST_ENTRY}")
+        endif()
+        set(TEST_NAME "${CMAKE_MATCH_1}")
+        add_test(NAME "${TEST_NAME}" COMMAND theater_tests "${TEST_NAME}")
+    endforeach()
+endif()
