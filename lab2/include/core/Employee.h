@@ -1,0 +1,25 @@
+#pragma once
+
+#include "core/Person.h"
+#include "core/Money.h"
+
+/// Theater employee.
+class Employee : public Person {
+
+protected:
+    Money salary;
+    Date hireDate;
+    std::string position;
+
+public:
+    Employee(const Name& employeeName, const Date& birthday, const ContactInfo& contactDetails,
+             const Money& initialSalary, const Date& hiredOn, const std::string& jobTitle);
+    const Money& getSalary() const;
+    const Date& getHireDate() const;
+    const std::string& getPosition() const;
+    /// Add a bonus percentage to the current salary in its own currency.
+    void applyBonus(double percentage);
+
+    Money earningsForMonths(int months) const;
+    int completedYearsOfService(const Date& onDate) const;
+};
