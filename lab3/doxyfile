@@ -1,0 +1,12 @@
+PROJECT_NAME          = "Lab 3 - Weather Forecast"
+OUTPUT_DIRECTORY      = build/docs
+INPUT                 = include src app README.md
+FILE_PATTERNS         = *.h *.cpp *.md
+RECURSIVE             = YES
+EXTRACT_ALL           = YES
+SOURCE_BROWSER        = YES
+USE_MDFILE_AS_MAINPAGE = README.md
+GENERATE_HTML         = YES
+GENERATE_LATEX        = NO
+HAVE_DOT              = NO
+QUIET                 = YES
