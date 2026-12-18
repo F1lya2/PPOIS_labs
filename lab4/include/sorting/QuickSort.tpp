@@ -1,12 +1,14 @@
 #pragma once
 
 #include <algorithm>
+#include <cstddef>
 #include <functional>
 #include <iterator>
 #include <utility>
 #include <vector>
 
 namespace sorting {
+
 namespace detail {
 
 template<class Iterator, class Compare>
