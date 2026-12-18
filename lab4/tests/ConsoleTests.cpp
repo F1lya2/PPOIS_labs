@@ -48,7 +48,9 @@ void graphSession()
 
 int main()
 {
-    sortingSession();
-    graphSession();
-    CHECK(session("").find("variant 14") != std::string::npos);
+    return runTestSuite([] {
+        sortingSession();
+        graphSession();
+        CHECK(session("").find("variant 14") != std::string::npos);
+    });
 }

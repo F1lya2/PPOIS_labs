@@ -1,5 +1,8 @@
 #pragma once
 
+#include <cstdlib>
+#include <exception>
+#include <iostream>
 #include <stdexcept>
 #include <string>
 
@@ -21,4 +24,15 @@ void expectException(Operation operation)
         return;
     }
     throw std::runtime_error("Expected exception was not thrown");
+}
+
+inline int runTestSuite(void (*suite)())
+{
+    try {
+        suite();
+        return EXIT_SUCCESS;
+    } catch (const std::exception& error) {
+        std::cerr << error.what() << '\n';
+        return EXIT_FAILURE;
+    }
 }

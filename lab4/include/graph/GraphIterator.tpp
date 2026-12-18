@@ -11,44 +11,6 @@ auto GraphIterator<List, Projection, IsConst>::operator*() const -> reference
 }
 
 template<class List, class Projection, bool IsConst>
-auto GraphIterator<List, Projection, IsConst>::operator++() -> GraphIterator&
-{
-    requireCurrent();
-    if (position_ == list_->end()) {
-        throw GraphError("Cannot advance a past-the-end iterator");
-    }
-    ++position_;
-    return *this;
-}
-
-template<class List, class Projection, bool IsConst>
-auto GraphIterator<List, Projection, IsConst>::operator++(int) -> GraphIterator
-{
-    auto previous = *this;
-    ++*this;
-    return previous;
-}
-
-template<class List, class Projection, bool IsConst>
-auto GraphIterator<List, Projection, IsConst>::operator--() -> GraphIterator&
-{
-    requireCurrent();
-    if (position_ == list_->begin()) {
-        throw GraphError("Cannot move before the first element");
-    }
-    --position_;
-    return *this;
-}
-
-template<class List, class Projection, bool IsConst>
-auto GraphIterator<List, Projection, IsConst>::operator--(int) -> GraphIterator
-{
-    auto previous = *this;
-    --*this;
-    return previous;
-}
-
-template<class List, class Projection, bool IsConst>
 template<bool OtherConst>
 bool GraphIterator<List, Projection, IsConst>::operator==(const GraphIterator<List, Projection, OtherConst>& other) const
 {

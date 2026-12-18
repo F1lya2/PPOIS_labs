@@ -78,7 +78,10 @@ void iteratorVariants()
     checkWalk<int>(view.adjacent(10), {10, 20});
     CHECK(Graph::const_incident_iterator(graph.incident(10).begin()) == view.incident(10).begin());
     CHECK(Graph::const_adjacent_iterator(graph.adjacent(10).begin()) == view.adjacent(10).begin());
-    CHECK(graph.adjacent(20).end() != graph.adjacent(10).end());
+    // GraphIterator compares range identity before comparing the underlying positions.
+    const auto endFromTwenty = graph.adjacent(20).end();
+    const auto endFromTen = graph.adjacent(10).end();
+    CHECK(endFromTwenty != endFromTen);
 }
 
 void erasingByIterator()
@@ -205,11 +208,13 @@ void compareWithMatrix()
 
 int main()
 {
-    lookupAndDegrees();
-    iteratorVariants();
-    erasingByIterator();
-    copyAndComparison();
-    invalidOperations();
-    genericLabels();
-    compareWithMatrix();
+    return runTestSuite([] {
+        lookupAndDegrees();
+        iteratorVariants();
+        erasingByIterator();
+        copyAndComparison();
+        invalidOperations();
+        genericLabels();
+        compareWithMatrix();
+    });
 }

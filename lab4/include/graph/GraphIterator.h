@@ -34,13 +34,39 @@ public:
 
     pointer operator->() const { return std::addressof(**this); }
 
-    GraphIterator& operator++();
+    GraphIterator& operator++()
+    {
+        requireCurrent();
+        if (position_ == list_->end()) {
+            throw GraphError("Cannot advance a past-the-end iterator");
+        }
+        ++position_;
+        return *this;
+    }
 
-    GraphIterator operator++(int);
+    GraphIterator operator++(int)
+    {
+        auto previous = *this;
+        ++*this;
+        return previous;
+    }
 
-    GraphIterator& operator--();
+    GraphIterator& operator--()
+    {
+        requireCurrent();
+        if (position_ == list_->begin()) {
+            throw GraphError("Cannot move before the first element");
+        }
+        --position_;
+        return *this;
+    }
 
-    GraphIterator operator--(int);
+    GraphIterator operator--(int)
+    {
+        auto previous = *this;
+        --*this;
+        return previous;
+    }
 
     template<bool OtherConst>
     bool operator==(const GraphIterator<List, Projection, OtherConst>& other) const;

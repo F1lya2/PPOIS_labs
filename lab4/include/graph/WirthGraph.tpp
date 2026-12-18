@@ -64,7 +64,7 @@ bool WirthGraph<T>::addEdge(const T& source, const T& target)
 }
 
 template<class T>
-auto WirthGraph<T>::eraseVertex(const_vertex_iterator where) -> vertex_iterator
+auto WirthGraph<T>::eraseVertex(const const_vertex_iterator& where) -> vertex_iterator
 {
     const auto current = where.positionIn(leaders_);
     while (!current->incident.empty()) {
@@ -76,7 +76,7 @@ auto WirthGraph<T>::eraseVertex(const_vertex_iterator where) -> vertex_iterator
 }
 
 template<class T>
-auto WirthGraph<T>::eraseEdge(const_edge_iterator where) -> edge_iterator
+auto WirthGraph<T>::eraseEdge(const const_edge_iterator& where) -> edge_iterator
 {
     const auto current = where.positionIn(arcs_);
     const auto next = std::next(current);

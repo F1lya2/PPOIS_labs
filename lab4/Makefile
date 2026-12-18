@@ -13,7 +13,7 @@ all:
 	$(CMAKE) --build build --parallel
 
 test: all
-	$(CTEST) --test-dir build --output-on-failure
+	$(CTEST) --test-dir build --output-on-failure --no-tests=error
 
 # Merge the zero-count baseline so unexecuted sources count toward the threshold.
 define report_coverage
@@ -30,9 +30,9 @@ coverage:
 	find build-coverage -name '*.gcda' -delete
 	mkdir -p coverage
 	$(LCOV) --capture --initial --directory build-coverage --gcov-tool "$(GCOV)" --output-file coverage/baseline.info
-	$(CTEST) --test-dir build-coverage --output-on-failure -R '^unit\.'
+	$(CTEST) --test-dir build-coverage --output-on-failure --no-tests=error -R '^unit\.'
 	$(call report_coverage,unit-coverage)
-	$(CTEST) --test-dir build-coverage --output-on-failure -R '^integration\.'
+	$(CTEST) --test-dir build-coverage --output-on-failure --no-tests=error -R '^integration\.'
 	$(call report_coverage,coverage)
 
 lint:
@@ -45,7 +45,7 @@ docs:
 sanitize:
 	$(CMAKE) -S . -B build-sanitize -DLAB4_SANITIZE=ON -DCMAKE_BUILD_TYPE=Debug
 	$(CMAKE) --build build-sanitize --parallel
-	$(CTEST) --test-dir build-sanitize --output-on-failure
+	$(CTEST) --test-dir build-sanitize --output-on-failure --no-tests=error
 
 package: all
 	tar -czf build/lab4-linux-x86_64.tar.gz -C build lab4 -C .. README.md

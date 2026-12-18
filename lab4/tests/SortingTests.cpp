@@ -99,10 +99,12 @@ void moveOnlyValues()
 
 int main()
 {
-    exhaustBinaryInputs();
-    compareRandomInputs();
-    checkAgainstStandard({std::numeric_limits<int>::max(), 0, std::numeric_limits<int>::min()});
-    builtInRanges();
-    userDefinedTypes();
-    moveOnlyValues();
+    return runTestSuite([] {
+        exhaustBinaryInputs();
+        compareRandomInputs();
+        checkAgainstStandard({std::numeric_limits<int>::max(), 0, std::numeric_limits<int>::min()});
+        builtInRanges();
+        userDefinedTypes();
+        moveOnlyValues();
+    });
 }

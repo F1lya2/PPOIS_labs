@@ -42,7 +42,7 @@ private:
         Leader& source;
         Leader& target;
         edge_type ends;
-        typename ArcList::iterator position;
+        typename ArcList::iterator position{};
     };
 
     struct VertexProjection {
@@ -129,10 +129,10 @@ public:
     void removeEdge(const T& source, const T& target) { eraseEdge(findEdge(source, target)); }
 
     /** @brief Erase a vertex and return an iterator to the following vertex. */
-    vertex_iterator eraseVertex(const_vertex_iterator where);
+    vertex_iterator eraseVertex(const const_vertex_iterator& where);
 
     /** @brief Erase an arc and return an iterator to the following arc. */
-    edge_iterator eraseEdge(const_edge_iterator where);
+    edge_iterator eraseEdge(const const_edge_iterator& where);
 
     size_type inDegree(const T& label) const { return requireLeader(leaders_, label).incoming; }
     size_type outDegree(const T& label) const { return requireLeader(leaders_, label).successors.size(); }

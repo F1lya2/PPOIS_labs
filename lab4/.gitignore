@@ -1,8 +1,5 @@
 /build/
 /build-coverage/
 /build-sanitize/
+/build-release/
 /coverage/
-__pycache__/
-*.gcda
-*.gcno
-*.gcov
