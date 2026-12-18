@@ -1,0 +1,5 @@
+/build/
+/build-coverage/
+/build-sanitize/
+/build-release/
+/coverage/
