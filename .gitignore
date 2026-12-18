@@ -10,3 +10,16 @@ lab1/docs/
 *.gcda
 *.gcno
 *.bak
+
+# Lab 3 build output, Doxygen HTML, and editor cache
+/lab3/build/
+/lab3/build-*/
+/lab3/cmake-build-*/
+/lab3/coverage/
+/lab3/.cache/
+
+# Lab 3 coverage data
+/lab3/**/*.gcda
+/lab3/**/*.gcno
+/lab3/**/*.gcov
+/lab3/**/*.gcov.json.gz
